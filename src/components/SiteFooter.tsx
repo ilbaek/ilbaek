@@ -7,7 +7,7 @@ export function SiteFooter({ locale }: { locale: Locale }) {
   const copy = getCopy(locale);
 
   return (
-    <footer className="mt-auto border-t border-zinc-200/80 bg-white">
+    <footer className="print-hidden mt-auto border-t border-zinc-200/80 bg-white">
       <div className="mx-auto max-w-6xl px-4 py-10 sm:px-6">
         <div className="flex flex-col gap-8 sm:flex-row sm:items-start sm:justify-between">
           <div className="max-w-sm space-y-2.5">
@@ -61,8 +61,8 @@ export function SiteFooter({ locale }: { locale: Locale }) {
           </p>
           <p className="font-mono">
             {locale === "ko"
-              ? "ILB-001 · 속내·협상 방어 엔진"
-              : "ILB-001 · Subtext & Negotiation Shield"}
+              ? "ILB-001 · ILB-002 · IQ × EQ 마이크로 도구 연구소"
+              : "ILB-001 · ILB-002 · IQ × EQ Micro-Tool Lab"}
           </p>
         </div>
       </div>

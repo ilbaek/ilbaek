@@ -5,11 +5,11 @@ import "./globals.css";
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: {
-    default: "ILBAEK — What hidden friction do you want to solve?",
+    default: "ILBAEK — One-Time IQ & EQ Micro-Tools for High-Stakes Blind Spots",
     template: "%s | ILBAEK",
   },
   description:
-    "ILBAEK is an independent micro-service hub for high-stakes messages. Decode hidden subtext and leverage with ILB-001, the Subtext & Negotiation Shield.",
+    "ILBAEK is a one-time micro-tool lab powered by sharp logic (IQ) and psychological insight (EQ) to prevent daily blind spots and costly losses. Live engines: ILB-001 Subtext & Negotiation Shield and ILB-002 Contract & Terms Trap X-Ray.",
   applicationName: SITE_NAME,
   openGraph: {
     siteName: SITE_NAME,

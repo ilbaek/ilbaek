@@ -30,7 +30,7 @@ export function SiteHeader({ locale }: { locale: Locale }) {
   const copy = getCopy(locale);
 
   return (
-    <header className="sticky top-0 z-40 border-b border-zinc-200/80 bg-white/85 backdrop-blur-md">
+    <header className="print-hidden sticky top-0 z-40 border-b border-zinc-200/80 bg-white/85 backdrop-blur-md">
       <div className="mx-auto flex h-14 max-w-6xl items-center justify-between px-4 sm:px-6">
         <div className="flex items-center gap-4">
           <Link
@@ -41,7 +41,7 @@ export function SiteHeader({ locale }: { locale: Locale }) {
           </Link>
           <span className="hidden sm:inline-flex items-center gap-1.5 rounded-full border border-zinc-200 bg-zinc-50 px-2.5 py-0.5 font-mono text-[11px] font-medium text-zinc-600">
             <span className="h-1.5 w-1.5 rounded-full bg-emerald-500" />
-            ILB-001
+            ILB-001 · ILB-002
           </span>
         </div>
 

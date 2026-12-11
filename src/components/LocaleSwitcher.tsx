@@ -5,19 +5,33 @@ import { usePathname } from "next/navigation";
 import type { Locale } from "@/lib/types";
 
 const EN_TO_KO_SLUGS: Record<string, string> = {
+  // ILB-001
   "decode-client-email": "client-email-decoder",
   "scope-creep-response": "extra-work-refusal",
   "salary-negotiation-reply": "salary-negotiation-reply",
   "late-payment-reminder": "unpaid-invoice-reply",
   "polite-refund-refusal": "refund-defense-reply",
+  // ILB-002
+  "contract-trap-xray": "contract-trap-xray",
+  "freelance-contract-review": "freelance-contract-xray",
+  "creator-sponsorship-contract-review": "creator-sponsorship-contract-xray",
+  "nda-red-flag-checker": "nda-toxic-clause-checker",
+  "b2b-saas-msa-contract-review": "b2b-service-saas-contract-xray",
 };
 
 const KO_TO_EN_SLUGS: Record<string, string> = {
+  // ILB-001
   "client-email-decoder": "decode-client-email",
   "extra-work-refusal": "scope-creep-response",
   "salary-negotiation-reply": "salary-negotiation-reply",
   "unpaid-invoice-reply": "late-payment-reminder",
   "refund-defense-reply": "polite-refund-refusal",
+  // ILB-002
+  "contract-trap-xray": "contract-trap-xray",
+  "freelance-contract-xray": "freelance-contract-review",
+  "creator-sponsorship-contract-xray": "creator-sponsorship-contract-review",
+  "nda-toxic-clause-checker": "nda-red-flag-checker",
+  "b2b-service-saas-contract-xray": "b2b-saas-msa-contract-review",
 };
 
 function resolveTargetHref(pathname: string, targetLocale: Locale): string {

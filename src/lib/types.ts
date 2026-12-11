@@ -74,3 +74,47 @@ export type Analysis = {
 };
 
 export type RiskBand = "low" | "caution" | "high";
+
+export type ContractRiskGrade =
+  | "Safe"
+  | "Caution"
+  | "High Risk"
+  | "Do Not Sign";
+
+export type ClauseSeverity = "Critical" | "High" | "Medium";
+
+export type ToxicClause = {
+  id: string;
+  clauseTitle: string;
+  trapType: string;
+  severity: ClauseSeverity;
+  originalQuote: string;
+  worstCaseScenario: string;
+  redlineReplacement: string;
+  redlineRationale: string;
+};
+
+export type MissingProtection = {
+  clauseName: string;
+  status: "missing" | "weak";
+  whyItMatters: string;
+};
+
+export type ContractAnalysis = {
+  riskScore: number;
+  riskGrade: ContractRiskGrade;
+  executiveSummary: string;
+  toxicClauses: ToxicClause[];
+  missingProtections: MissingProtection[];
+  negotiationEmail: {
+    subject: string;
+    body: string;
+  };
+};
+
+export type ContractSamplePreset = {
+  id: string;
+  label: string;
+  badge: string;
+  content: string;
+};

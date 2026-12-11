@@ -1,7 +1,8 @@
-import { ArrowLeft, ArrowUpRight, Shield } from "lucide-react";
+import { ArrowLeft, ArrowUpRight, FileSearch, Shield } from "lucide-react";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { ContractXRayStudio } from "@/components/ContractXRayStudio";
 import { ToolStudio } from "@/components/ToolStudio";
 import {
   getAllToolParams,
@@ -50,6 +51,7 @@ export default async function ToolDetailPage({
   const checkoutUrl = resolveCheckoutUrl(tool);
   const jsonLd = buildToolJsonLd(tool);
   const isDev = process.env.NODE_ENV !== "production";
+  const isContractEngine = tool.hubCode === "ILB-002";
 
   return (
     <div className="mx-auto max-w-4xl px-4 pb-24 pt-8 sm:px-6 sm:pt-12">
@@ -62,7 +64,7 @@ export default async function ToolDetailPage({
       />
 
       {/* Breadcrumb & Tool Meta */}
-      <div className="flex flex-wrap items-center justify-between gap-3">
+      <div className="print-hidden flex flex-wrap items-center justify-between gap-3">
         <Link
           href={`/${locale}`}
           className="inline-flex items-center gap-1.5 text-xs font-medium text-zinc-500 transition-colors hover:text-zinc-950"
@@ -73,7 +75,11 @@ export default async function ToolDetailPage({
 
         <div className="flex flex-wrap items-center gap-2">
           <span className="inline-flex items-center gap-1.5 rounded-full border border-zinc-200 bg-white px-2.5 py-0.5 font-mono text-[11px] font-semibold text-zinc-800">
-            <Shield className="h-3 w-3 text-zinc-900" />
+            {isContractEngine ? (
+              <FileSearch className="h-3 w-3 text-zinc-900" />
+            ) : (
+              <Shield className="h-3 w-3 text-zinc-900" />
+            )}
             {tool.code}
           </span>
           <span className="rounded-full border border-zinc-200 bg-zinc-50 px-2.5 py-0.5 text-[11px] font-medium text-zinc-600">
@@ -86,7 +92,7 @@ export default async function ToolDetailPage({
       </div>
 
       {/* Hero */}
-      <header className="mt-6 space-y-3">
+      <header className="print-hidden mt-6 space-y-3">
         <h1 className="text-balance text-2xl font-semibold tracking-[-0.025em] text-zinc-950 sm:text-4xl sm:leading-[1.12]">
           {tool.heroHeadline}
         </h1>
@@ -97,11 +103,23 @@ export default async function ToolDetailPage({
 
       {/* Interactive Analysis Studio */}
       <section className="mt-8">
-        <ToolStudio tool={publicTool} checkoutUrl={checkoutUrl} isDev={isDev} />
+        {isContractEngine ? (
+          <ContractXRayStudio
+            tool={publicTool}
+            checkoutUrl={checkoutUrl}
+            isDev={isDev}
+          />
+        ) : (
+          <ToolStudio
+            tool={publicTool}
+            checkoutUrl={checkoutUrl}
+            isDev={isDev}
+          />
+        )}
       </section>
 
       {/* Answer-First Summary (AEO / GEO) */}
-      <section className="mt-14 rounded-2xl border border-zinc-200/90 bg-white p-6 shadow-2xs sm:p-7">
+      <section className="print-hidden mt-14 rounded-2xl border border-zinc-200/90 bg-white p-6 shadow-2xs sm:p-7">
         <div className="font-mono text-[11px] font-semibold uppercase tracking-[0.14em] text-zinc-500">
           {copy.answerKicker}
         </div>
@@ -111,12 +129,12 @@ export default async function ToolDetailPage({
       </section>
 
       {/* 3-Row Before / After Comparison Table */}
-      <section className="mt-14">
+      <section className="print-hidden mt-14">
         <div className="font-mono text-[11px] font-semibold uppercase tracking-[0.14em] text-zinc-500">
           {copy.compareKicker}
         </div>
         <h2 className="mt-1.5 text-xl font-semibold tracking-tight text-zinc-950 sm:text-2xl">
-          {copy.compareTitle}
+          {isContractEngine ? copy.contractCompareTitle : copy.compareTitle}
         </h2>
 
         <div className="mt-5 overflow-hidden rounded-2xl border border-zinc-200/90 bg-white shadow-2xs">
@@ -124,12 +142,20 @@ export default async function ToolDetailPage({
             <table className="w-full border-collapse text-left text-sm">
               <thead>
                 <tr className="border-b border-zinc-200 bg-zinc-50/90 text-xs font-semibold text-zinc-600">
-                  <th className="w-1/5 px-4 py-3.5">{copy.compareSituation}</th>
+                  <th className="w-1/5 px-4 py-3.5">
+                    {isContractEngine
+                      ? copy.contractCompareSituation
+                      : copy.compareSituation}
+                  </th>
                   <th className="w-2/5 px-4 py-3.5 text-rose-700">
-                    {copy.compareAmateur}
+                    {isContractEngine
+                      ? copy.contractCompareBad
+                      : copy.compareAmateur}
                   </th>
                   <th className="w-2/5 px-4 py-3.5 text-emerald-800">
-                    {copy.compareShield}
+                    {isContractEngine
+                      ? copy.contractCompareGood
+                      : copy.compareShield}
                   </th>
                 </tr>
               </thead>
@@ -154,12 +180,12 @@ export default async function ToolDetailPage({
       </section>
 
       {/* 4 FAQs */}
-      <section className="mt-14">
+      <section className="print-hidden mt-14">
         <div className="font-mono text-[11px] font-semibold uppercase tracking-[0.14em] text-zinc-500">
           {copy.faqKicker}
         </div>
         <h2 className="mt-1.5 text-xl font-semibold tracking-tight text-zinc-950 sm:text-2xl">
-          {copy.faqTitle}
+          {isContractEngine ? copy.contractFaqTitle : copy.faqTitle}
         </h2>
 
         <dl className="mt-5 divide-y divide-zinc-200/80 rounded-2xl border border-zinc-200/90 bg-white px-6 shadow-2xs">
@@ -178,7 +204,7 @@ export default async function ToolDetailPage({
 
       {/* Related Tools */}
       {related.length > 0 && (
-        <section className="mt-16 border-t border-zinc-200/80 pt-12">
+        <section className="print-hidden mt-16 border-t border-zinc-200/80 pt-12">
           <h2 className="text-lg font-semibold tracking-tight text-zinc-950">
             {copy.relatedTitle}
           </h2>
